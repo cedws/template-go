@@ -34,8 +34,6 @@ homebrew_casks:
       name: homebrew-tap
       owner: cedws
       token: "{{ .Env.HOMEBREW_TAP_PUSH_TOKEN }}"
-    custom_block: |
-      binary "template-go", target: "age-plugin-template-go"
     hooks:
       post:
         install: |
