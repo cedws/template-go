@@ -8,18 +8,10 @@ docker_digest:
   name_template: "digests.txt"
 
 builds:
-  - ldflags: "-s -w"
-    flags:
+  - flags:
       - -trimpath
     env:
       - CGO_ENABLED=0
-    goos:
-      - darwin
-      - linux
-      - windows
-    goarch:
-      - amd64
-      - arm64
 
 docker_signs:
   - ids:
@@ -29,8 +21,6 @@ docker_signs:
       - "sign"
       - "--yes"
       - "${artifact}"
-    env:
-      - COSIGN_YES=true
 
 dockers_v2:
   - id: dockers_v2
